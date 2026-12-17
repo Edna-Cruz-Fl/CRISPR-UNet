@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use CRISPR-UNet, please cite the software and the accompanying article."
+title: "CRISPR-UNet: nucleotide-resolution segmentation of CRISPR direct repeats in bacterial genomes and metagenomic contigs"
+authors:
+  - family-names: Cruz-Flores
+    given-names: Edna
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Edna-Cruz-Fl/CRISPR-UNet"
