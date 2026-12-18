@@ -1,7 +1,0 @@
-{
-  "title": "CRISPR-UNet: code for nucleotide-resolution segmentation of CRISPR direct repeats",
-  "upload_type": "software",
-  "license": "MIT",
-  "creators": [{"name": "Cruz-Flores, Edna"}],
-  "keywords": ["CRISPR", "CRISPR array", "direct repeat", "deep learning", "U-Net", "metagenomics"]
-}
