@@ -34,4 +34,4 @@ python inference/crispr_unet_predict.py --fasta genome.fasta --ckpt aleatoria_s1
 
 ## License
 
-Code: MIT (see LICENSE). Data in the Zenodo record: CC BY 4.0.
+Code: MIT (see LICENSE.txt). Data in the Zenodo record: CC BY 4.0.
