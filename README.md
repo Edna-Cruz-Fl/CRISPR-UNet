@@ -2,7 +2,7 @@
 
 One-dimensional residual U-Net that segments CRISPR direct repeats (DRs) at nucleotide resolution, followed by CRISPR-array reconstruction. This repository contains the code used in the manuscript *CRISPR-UNet: nucleotide-resolution segmentation of CRISPR direct repeats in bacterial genomes and metagenomic contigs*.
 
-Model weights, reference annotations, predictions and source data for every table and figure are deposited in Zenodo: https://doi.org/10.5281/zenodo.[DOI-DATA]
+Model weights, reference annotations, predictions and source data for every table and figure are deposited in Zenodo: https://doi.org/10.5281/zenodo.25508268. The DOI is reserved and will become active when the record is published. During peer review, the data are available to editors and reviewers through a private link.
 
 ## Layout
 
@@ -24,13 +24,34 @@ conda env create -f environment.yml
 conda activate crispr_unet
 ```
 
-## Quick start
+Some scripts import modules from other folders. From the root of the repository, set:
 
 ```
-python inference/crispr_unet_predict.py --fasta genome.fasta --ckpt aleatoria_s1/best.pth --out_dir out \
+export PYTHONPATH="$PWD/model:$PWD/reference:$PWD/evaluation:$PWD/recent_genomes"
+```
+
+## Quick start
+
+Download `models.tar.gz` from the Zenodo record and extract it into a `data/` folder in the root of the repository:
+
+```
+mkdir -p data && tar -xzf models.tar.gz -C data
+```
+
+Then run, with your own sequences in `genome.fasta`:
+
+```
+python inference/crispr_unet_predict.py --fasta genome.fasta --ckpt data/models/aleatoria_s1/best.pth --out_dir out \
     --combinar centro --tta_rc --sigma 1.0 --threshold 0.4 --spacer_min 22 --spacer_max 93 \
     --dr_len_tol_pct 0.15 --sim_small 0.19 --sim_large 0.5 --min_drs 3
 ```
+
+To check the installation, extract `metagenomics.tar.gz` into `data/` as well and run the same command with `--fasta data/metagenomics/contigs_con_loci.fasta`. The report (`out/reporte_final.txt`) should give 794 arrays and 6,505 direct repeats in 1,720 contigs, the values reported in Section 3.5.
+
+## Paths and credentials
+
+- Several scripts contain paths of the servers where the analyses were run (`/home/ecruzf/...`, `/scratch/...`), including the locations of the comparator tools in `evaluation/run_herramientas_benchmark.py`. Edit them before running those scripts.
+- `reference/prepare_regions_for_crisprfinder.py` downloads sequences from NCBI. Set `NCBI_EMAIL` and, optionally, `NCBI_API_KEY` as environment variables before running it.
 
 ## License
 

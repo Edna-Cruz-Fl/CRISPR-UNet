@@ -11,3 +11,4 @@ __pycache__/
 runs/
 figuras_datos/
 .ipynb_checkpoints/
+/data/
